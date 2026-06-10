@@ -1,0 +1,42 @@
+﻿id,name,type,category,description,importance,related_papers
+N0,LLM-MAS,ResearchDirection,中心主题,大语言模型驱动的多智能体系统，是本调研和网站的中心研究方向。,5,
+C1,总综述与研究框架,Category,研究框架,用于建立 LLM-MAS 的总体概念、分类、挑战和应用边界。,4,
+C2,协作机制与通信机制,Category,协作通信,研究 Agent 之间如何分工、协作、通信、协商和形成集体智能。,5,
+C3,记忆机制与一致性,Category,记忆机制,研究 Agent 如何持久化、管理和读取记忆，以及多 Agent 间状态一致性。,5,
+C4,评估体系与成本效率,Category,评估成本,研究长期任务、真实环境、token 成本、性能/成本比和可信评估。,5,
+C5,鲁棒性、可靠性与系统诊断,Category,可靠性,研究系统扰动、错误传播、失败诊断、价值漂移与安全问题。,5,
+C6,自动文献综述与知识图谱生成,Category,知识图谱,将论文、技术方法、问题和指标结构化为可交互知识图谱。,3,
+C7,软件工程与代码生成应用,Category,应用场景,面向代码生成、项目管理、开发流程等软件工程任务的 MAS 应用。,3,
+C8,社会仿真与行业应用,Category,应用场景,面向金融、市场、舆论、教育、供应链等多角色复杂社会系统仿真。,3,
+M1,Role-based Collaboration,Method,协作通信,通过给不同 Agent 分配角色和职责实现任务分解与协同。,3,P03
+M2,Coordination Protocol,Method,协作通信,定义 Agent 之间通信顺序、消息内容、协商方式和决策规则。,5,P03;P04;P05;P08
+M3,Communication Topology,Method,协作通信,描述 Agent 间信息传播结构，如中心式、分布式、层级式、点对点或混合式。,5,P04;P05;P07;P09
+M4,Five Ws Communication,Method,协作通信,从 Who、Whom、When、What、Why 五个问题组织通信机制。,4,P05
+M5,Write-Manage-Read Memory Loop,Method,记忆机制,把 Agent 记忆表示为写入、管理、读取的闭环流程。,5,P06
+M6,Retrieval-Augmented Memory,Method,记忆机制,使用向量库、文档库或图数据库进行长期记忆检索。,4,P06
+M7,Reflective Self-Improvement,Method,记忆机制,通过反思历史经验和失败案例提升后续行为质量。,3,P06
+M8,Topology Generator,Method,鲁棒性,自动生成更具韧性的多智能体通信拓扑。,4,P07
+M9,Topology-aware Prompt Optimization,Method,鲁棒性,根据 Agent 的连接关系和交互上下文优化 prompt。,4,P07
+M10,LLM-as-a-judge Evaluation,Method,评估成本,使用 LLM 评判 agent 输出或系统行为的质量、价值或偏移。,3,P09
+M11,Layered Summary,Method,系统诊断,把 Agent 行为分层为 activities、actions、operations 以支持诊断。,4,P10
+M12,Coordination Breakeven Spread,Metric,评估成本,判断多 Agent 协调收益是否超过交易成本或系统成本的指标。,4,P08
+M13,β-susceptibility,Metric,鲁棒性,度量单个 Agent 对受扰动同伴信号的敏感度。,4,P09
+M14,System Susceptibility,Metric,鲁棒性,度量节点级扰动如何影响系统最终输出。,4,P09
+PBL1,Token Cost,Problem,评估成本,Agent 数量和交互轮次增加会显著提高 token 消耗和模型调用成本。,5,
+PBL2,Coordination Overhead,Problem,评估成本,多 Agent 协作需要额外协调，可能抵消性能收益。,5,P03;P04;P08
+PBL3,Memory Consistency,Problem,记忆机制,共享或分布式记忆中可能出现状态不一致、过时事实、覆盖写入和冲突。,5,P06
+PBL4,Agent Failure,Problem,鲁棒性,部分 Agent 失效、偏离或输出错误会影响整体系统。,5,P07;P10
+PBL5,Value Drift,Problem,鲁棒性,多 Agent 交互中价值取向可能随扰动和拓扑传播发生偏移。,4,P09
+PBL6,Evaluation Bias,Problem,评估成本,评估过程中的前视偏差、生存者偏差、过拟合和成本忽略会扭曲系统效果。,4,P08
+PBL7,Scalability,Problem,协作通信,随着 Agent 数量、任务复杂度和通信轮次上升，系统可扩展性下降。,4,P04
+PBL8,Failure Diagnosis,Problem,系统诊断,多智能体日志复杂，失败根因难以定位。,4,P10
+P01,Large Language Model based Multi-Agents: A Survey of Progress and Challenges,Paper,总综述与研究框架,该综述从 LLM 多智能体系统的应用领域、环境模拟、Agent Profile、通信机制、能力增长机制、数据集和挑战等方面提供整体框架，是搭建 LLM-MAS 调研知识图谱的骨架论文。,3,P01
+P02,A Survey on LLM-based Multi-Agent System: Recent Advances and New Frontiers in Application,Paper,总综述与研究框架,该论文在已有 LLM-MAS 综述基础上进一步拓展新应用和新前沿，适合用于补充应用场景、研究趋势和未来问题。,3,P02
+P03,Multi-Agent Collaboration Mechanisms: A Survey of LLMs,Paper,协作机制与通信机制,该综述聚焦多智能体协作机制，从参与者、协作类型、组织结构、策略和协调协议等维度描述 LLM-MAS 的协作方式。,3,P03
+P04,Beyond Self-Talk: A Communication-Centric Survey of LLM-Based Multi-Agent Systems,Paper,协作机制与通信机制,该论文从通信中心视角审视 LLM-MAS，将通信拆分为系统级通信和系统内部通信，强调 architecture、goals、protocols、strategies、paradigms、objects 和 content。,3,P04
+P05,"The Five Ws of Multi-Agent Communication: Who Talks to Whom, When, What, and Why",Paper,协作机制与通信机制,该综述将多智能体通信拆解为 Who、Whom、When、What、Why 五个问题，横跨 MARL、Emergent Language 和 LLM Agents。,3,P05
+P06,"Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers",Paper,记忆机制与一致性,该综述把 Agent Memory 抽象为 write-manage-read 循环，并从时间范围、表示基底、控制策略三个维度建立分类，讨论压缩、检索增强、反思、虚拟上下文和学习式管理等机制。,3,P06
+P07,ResMAS: Resilience Optimization in LLM-based Multi-agent Systems,Paper,鲁棒性、可靠性与系统诊断,该论文研究 LLM-MAS 在 agent failure 等扰动下的韧性，指出通信拓扑和 prompt 设计会显著影响系统鲁棒性，并提出拓扑生成与拓扑感知 prompt 优化。,3,P07
+P08,"Toward Reliable Evaluation of LLM-Based Financial Multi-Agent Systems: Taxonomy, Coordination Primacy, and Cost Awareness",Paper,评估体系与成本效率,该论文面向金融交易 LLM-MAS，提出架构模式、协调机制、记忆架构和工具集成四维分类，强调 coordination primacy 和 cost awareness，并指出金融 MAS 评估中的五类常见失败。,3,P08
+P09,ValueFlow: Measuring the Propagation of Value Perturbations in Multi-Agent LLM Systems,Paper,鲁棒性、可靠性与系统诊断,该论文研究多智能体 LLM 系统中 value perturbation 如何通过交互传播，提出 ValueFlow 框架、56-value dataset、β-susceptibility 和 system susceptibility 指标。,3,P09
+P10,DiLLS: Interactive Diagnosis of LLM-based Multi-agent Systems via Layered Summary of Agent Behaviors,Paper,鲁棒性、可靠性与系统诊断,该论文关注 LLM-MAS 的交互式诊断，通过 layered summary 将 agent 行为组织为 activities、actions、operations，帮助开发者理解规划、执行和失败原因。,3,P10

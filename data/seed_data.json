@@ -1,0 +1,1531 @@
+{
+  "project": {
+    "title": "LLM-MAS 研究方向知识图谱平台",
+    "subtitle": "大语言模型多智能体系统：综述、协作机制、通信、记忆、评估、鲁棒性与诊断",
+    "version": "0.1.0",
+    "description": "基于第一批核心论文构建的交互式调研网站，用于展示论文脉络、研究问题和知识图谱节点关系。",
+    "title_en": "LLM-MAS Research Knowledge Graph Platform",
+    "subtitle_en": "LLM-based Multi-Agent Systems: surveys, communication, memory, evaluation, robustness and diagnosis",
+    "description_en": "An interactive research platform that organizes papers, methods, issues, metrics and findings into a clickable knowledge graph."
+  },
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Large Language Model based Multi-Agents: A Survey of Progress and Challenges",
+      "year": 2024,
+      "category": "总综述与研究框架",
+      "source": "arXiv:2402.01680",
+      "url": "https://arxiv.org/abs/2402.01680",
+      "pdf": "papers/01_Large_Language_Model_based_Multi_Agents.pdf",
+      "authors": "Taicheng Guo, Xiuying Chen, Yaqi Wang, et al.",
+      "summary": "该综述从 LLM 多智能体系统的应用领域、环境模拟、Agent Profile、通信机制、能力增长机制、数据集和挑战等方面提供整体框架，是搭建 LLM-MAS 调研知识图谱的骨架论文。",
+      "problem": "LLM-MAS 研究快速增长，但缺少统一视角来解释多智能体如何建模、通信、协作和评估。",
+      "method": "采用系统性综述方式，围绕模拟域、Agent 构成、通信、能力获取与 benchmark 进行分类整理。",
+      "contribution": "提供了 LLM-MAS 的基础分类框架，适合作为网站的一级目录和研究脉络入口。",
+      "limitation": "截至 2024 年，后续出现的通信、记忆、鲁棒性和动态适配等新方向覆盖有限。",
+      "tags": [
+        "Survey",
+        "LLM-MAS",
+        "Framework",
+        "Benchmark",
+        "Challenges"
+      ],
+      "title_zh": "基于大语言模型的多智能体：进展与挑战综述",
+      "category_en": "Survey & Research Framework",
+      "summary_en": "A foundational survey of LLM-based multi-agent systems. It organizes the field around agent profiles, environments, communication, capability acquisition, benchmarks and challenges, making it a useful backbone for the knowledge graph.",
+      "problem_en": "The field is rapidly expanding but lacks a unified view of how LLM agents are modeled, coordinated, communicated with, and evaluated.",
+      "method_en": "The paper performs a systematic survey and taxonomy over agent components, simulation domains, communication mechanisms, capability acquisition and evaluation resources.",
+      "contribution_en": "It provides the baseline taxonomy used as the top-level structure of this platform.",
+      "limitation_en": "Later topics such as memory consistency, dynamic adaptation, robustness and diagnosis are only partially covered due to the publication time."
+    },
+    {
+      "id": "P02",
+      "title": "A Survey on LLM-based Multi-Agent System: Recent Advances and New Frontiers in Application",
+      "year": 2025,
+      "category": "总综述与研究框架",
+      "source": "arXiv:2412.17481",
+      "url": "https://arxiv.org/abs/2412.17481",
+      "pdf": "papers/02_Survey_on_LLM_based_Multi_Agent_System.pdf",
+      "authors": "Shuaihang Chen, Yuanxing Liu, Wei Han, Weinan Zhang, Ting Liu",
+      "summary": "该论文在已有 LLM-MAS 综述基础上进一步拓展新应用和新前沿，适合用于补充应用场景、研究趋势和未来问题。",
+      "problem": "随着 LLM-MAS 研究持续扩展，早期框架无法覆盖新出现的应用与边界问题。",
+      "method": "从最新应用和技术前沿角度重新梳理 LLM-MAS 的组成、发展和挑战。",
+      "contribution": "适合支撑报告中的国内外研究现状、新应用方向和未来发展趋势。",
+      "limitation": "更偏综述总结，缺少针对单一技术问题的深入实验。",
+      "tags": [
+        "Survey",
+        "Applications",
+        "Frontiers",
+        "LLM Agent"
+      ],
+      "title_zh": "基于大语言模型的多智能体系统综述：最新进展与应用前沿",
+      "category_en": "Survey & Research Framework",
+      "summary_en": "This survey extends the LLM-MAS research landscape by emphasizing recent applications, emerging frontiers and new system-level issues.",
+      "problem_en": "Recent LLM-MAS applications are diverse and fragmented, making it difficult to identify common technical patterns and challenges.",
+      "method_en": "It reviews representative applications and categorizes them by tasks, system components and new frontiers.",
+      "contribution_en": "It complements the platform with application scenarios and future research directions.",
+      "limitation_en": "It is still a broad survey and does not deeply analyze cost-sensitive deployment or memory consistency mechanisms."
+    },
+    {
+      "id": "P03",
+      "title": "Multi-Agent Collaboration Mechanisms: A Survey of LLMs",
+      "year": 2025,
+      "category": "协作机制与通信机制",
+      "source": "arXiv:2501.06322",
+      "url": "https://arxiv.org/abs/2501.06322",
+      "pdf": "papers/03_Multi_Agent_Collaboration_Mechanisms.pdf",
+      "authors": "Khanh-Tung Tran, Dung Dao, Minh-Duong Nguyen, et al.",
+      "summary": "该综述聚焦多智能体协作机制，从参与者、协作类型、组织结构、策略和协调协议等维度描述 LLM-MAS 的协作方式。",
+      "problem": "多智能体系统从单模型能力转向协作能力，但协作机制缺少清晰的分类框架。",
+      "method": "建立协作机制框架，包括 actors、types、structures、strategies、coordination protocols。",
+      "contribution": "非常适合转换为知识图谱中的“协作机制”分支。",
+      "limitation": "作为综述，更多是分类与归纳，缺少新的算法验证。",
+      "tags": [
+        "Collaboration",
+        "Survey",
+        "Coordination",
+        "Protocols",
+        "Structures"
+      ],
+      "title_zh": "多智能体协作机制：大语言模型综述",
+      "category_en": "Collaboration & Communication",
+      "summary_en": "A survey focused on collaboration mechanisms among LLM agents, covering roles, cooperation structures, coordination protocols and collaborative strategies.",
+      "problem_en": "Multi-agent cooperation lacks a unified framework for describing participant roles, coordination structures and collaboration strategies.",
+      "method_en": "The paper builds a taxonomy of collaboration mechanisms and compares different cooperation patterns.",
+      "contribution_en": "It supports the collaboration and communication branch of the knowledge graph.",
+      "limitation_en": "It is mainly a conceptual taxonomy and does not provide a unified benchmark for comparing collaboration mechanisms."
+    },
+    {
+      "id": "P04",
+      "title": "Beyond Self-Talk: A Communication-Centric Survey of LLM-Based Multi-Agent Systems",
+      "year": 2025,
+      "category": "协作机制与通信机制",
+      "source": "arXiv:2502.14321",
+      "url": "https://arxiv.org/abs/2502.14321",
+      "pdf": "papers/04_Beyond_Self_Talk_Communication_Centric_Survey.pdf",
+      "authors": "Bingyu Yan, Zhibo Zhou, Litian Zhang, et al.",
+      "summary": "该论文从通信中心视角审视 LLM-MAS，将通信拆分为系统级通信和系统内部通信，强调 architecture、goals、protocols、strategies、paradigms、objects 和 content。",
+      "problem": "已有综述多按应用或架构分类，忽略了通信对协调行为和群体智能形成的中心作用。",
+      "method": "提出通信中心框架，分析多智能体如何交互、协商并形成集体智能。",
+      "contribution": "可作为网站中“通信效率、通信协议、安全和可扩展性”节点的核心依据。",
+      "limitation": "偏综述型，具体通信协议优化还需结合实验论文补充。",
+      "tags": [
+        "Communication",
+        "Survey",
+        "Protocols",
+        "Scalability",
+        "Security"
+      ],
+      "title_zh": "超越自言自语：以通信为中心的 LLM 多智能体系统综述",
+      "category_en": "Collaboration & Communication",
+      "summary_en": "A communication-centric survey that treats communication as the core mechanism of LLM-based multi-agent systems.",
+      "problem_en": "Existing MAS surveys often discuss communication as one component rather than the central organizing mechanism.",
+      "method_en": "It reviews communication architectures, message design, interaction protocols and evaluation perspectives.",
+      "contribution_en": "It helps structure the platform around communication topology and coordination protocols.",
+      "limitation_en": "The survey is broad and still leaves cost-aware communication optimization as an open problem."
+    },
+    {
+      "id": "P05",
+      "title": "The Five Ws of Multi-Agent Communication: Who Talks to Whom, When, What, and Why",
+      "year": 2026,
+      "category": "协作机制与通信机制",
+      "source": "arXiv:2602.11583",
+      "url": "https://arxiv.org/abs/2602.11583",
+      "pdf": "papers/05_Five_Ws_of_Multi_Agent_Communication.pdf",
+      "authors": "Jingdi Chen, Hanqing Yang, Zongjun Liu, Carlee Joe-Wong",
+      "summary": "该综述将多智能体通信拆解为 Who、Whom、When、What、Why 五个问题，横跨 MARL、Emergent Language 和 LLM Agents。",
+      "problem": "多智能体通信问题涉及对象、时机、内容和目的，缺少横向贯通的分析框架。",
+      "method": "以 Five Ws 作为组织框架，比较不同多智能体范式下的通信机制。",
+      "contribution": "非常适合转为网站中的通信决策图谱：谁通信、与谁通信、何时通信、通信什么、为什么通信。",
+      "limitation": "范围较宽，需要结合 LLM-MAS 具体系统论文进一步落地。",
+      "tags": [
+        "Communication",
+        "Five Ws",
+        "MARL",
+        "LLM Agents",
+        "Emergent Language"
+      ],
+      "title_zh": "多智能体通信的五个 W：谁与谁、何时、说什么以及为什么通信",
+      "category_en": "Collaboration & Communication",
+      "summary_en": "This paper frames multi-agent communication through five questions: who talks to whom, when, what and why.",
+      "problem_en": "Communication design in LLM-MAS is often ad hoc and lacks interpretable dimensions.",
+      "method_en": "It proposes the Five-Ws perspective to analyze agents, receivers, timing, content and purpose of communication.",
+      "contribution_en": "It provides a compact and visualizable framework for the communication layer of the graph.",
+      "limitation_en": "It is mainly a conceptual framework and needs more empirical evaluation in real-world long-horizon tasks."
+    },
+    {
+      "id": "P06",
+      "title": "Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers",
+      "year": 2026,
+      "category": "记忆机制与一致性",
+      "source": "arXiv:2603.07670",
+      "url": "https://arxiv.org/abs/2603.07670",
+      "pdf": "papers/06_Memory_for_Autonomous_LLM_Agents.pdf",
+      "authors": "Pengfei Du",
+      "summary": "该综述把 Agent Memory 抽象为 write-manage-read 循环，并从时间范围、表示基底、控制策略三个维度建立分类，讨论压缩、检索增强、反思、虚拟上下文和学习式管理等机制。",
+      "problem": "单次上下文窗口不足以覆盖长期任务，需要可持久化、可组织、可选择性召回的记忆机制。",
+      "method": "总结五类机制：上下文压缩、检索增强存储、反思自改进、层级虚拟上下文和策略学习式管理。",
+      "contribution": "直接支撑你调研中的共享内存、分布式内存、记忆一致性和多 Agent 状态同步问题。",
+      "limitation": "主要聚焦 Agent 记忆总体，不是只针对 Multi-Agent Memory 一致性。",
+      "tags": [
+        "Memory",
+        "Agent Memory",
+        "Retrieval",
+        "Reflection",
+        "Consistency"
+      ],
+      "title_zh": "自主 LLM 智能体记忆：机制、评估与新兴前沿",
+      "category_en": "Memory & Consistency",
+      "summary_en": "A survey on memory mechanisms for autonomous LLM agents, covering writing, management, retrieval, evaluation and emerging directions.",
+      "problem_en": "LLM agents need long-term memory but are constrained by attention limits, retrieval noise, conflict updates and lack of autonomous abstraction.",
+      "method_en": "It surveys memory lifecycle mechanisms, including memory writing, management, reading and evaluation.",
+      "contribution_en": "It directly supports the memory branch of the platform and connects well with agent memo research notes.",
+      "limitation_en": "The field still lacks unified benchmarks and mature consistency models for multi-agent memory."
+    },
+    {
+      "id": "P07",
+      "title": "ResMAS: Resilience Optimization in LLM-based Multi-agent Systems",
+      "year": 2026,
+      "category": "鲁棒性、可靠性与系统诊断",
+      "source": "arXiv:2601.04694",
+      "url": "https://arxiv.org/abs/2601.04694",
+      "pdf": "papers/07_ResMAS.pdf",
+      "authors": "Zhilun Zhou, Zihan Liu, Jiahe Liu, Qingyu Shao, et al.",
+      "summary": "该论文研究 LLM-MAS 在 agent failure 等扰动下的韧性，指出通信拓扑和 prompt 设计会显著影响系统鲁棒性，并提出拓扑生成与拓扑感知 prompt 优化。",
+      "problem": "多智能体系统部署在不同设备或环境中，容易受到 agent failure 等扰动影响，而传统防御多为事后检测。",
+      "method": "先训练 reward model 预测系统韧性，再用强化学习训练 topology generator，并进行 topology-aware prompt optimization。",
+      "contribution": "很好地连接了架构拓扑、prompt 设计、鲁棒性和任务约束。",
+      "limitation": "具体效果依赖任务和拓扑生成策略，实际业务场景还需进一步验证。",
+      "tags": [
+        "Resilience",
+        "Robustness",
+        "Topology",
+        "Prompt Optimization",
+        "Agent Failure"
+      ],
+      "title_zh": "ResMAS：基于 LLM 的多智能体系统韧性优化",
+      "category_en": "Robustness, Reliability & Diagnosis",
+      "summary_en": "ResMAS studies resilience optimization in LLM-based multi-agent systems, especially how communication topology and prompt design affect robustness.",
+      "problem_en": "LLM-MAS can degrade due to fragile communication topology, failure propagation and suboptimal prompts.",
+      "method_en": "It proposes topology generation and topology-aware prompt optimization for resilience.",
+      "contribution_en": "It supports the robustness branch and links architecture design with performance stability.",
+      "limitation_en": "The generality of the method across broader tasks and deployment contexts still needs validation."
+    },
+    {
+      "id": "P08",
+      "title": "Toward Reliable Evaluation of LLM-Based Financial Multi-Agent Systems: Taxonomy, Coordination Primacy, and Cost Awareness",
+      "year": 2026,
+      "category": "评估体系与成本效率",
+      "source": "arXiv:2603.27539",
+      "url": "https://arxiv.org/abs/2603.27539",
+      "pdf": "papers/08_Reliable_Evaluation_Financial_MAS.pdf",
+      "authors": "Phat Nguyen, Thang Pham",
+      "summary": "该论文面向金融交易 LLM-MAS，提出架构模式、协调机制、记忆架构和工具集成四维分类，强调 coordination primacy 和 cost awareness，并指出金融 MAS 评估中的五类常见失败。",
+      "problem": "金融 LLM-MAS 发展迅速，但缺少可信评估框架，许多回测结果可能受偏差和成本忽略影响。",
+      "method": "提出四维 taxonomy、Coordination Primacy Hypothesis 和 Coordination Breakeven Spread 指标。",
+      "contribution": "可支撑你报告中的“效果/cost、长期评估、真实环境评估、评估失败”部分。",
+      "limitation": "领域聚焦金融交易，泛化到其他任务需要再验证。",
+      "tags": [
+        "Evaluation",
+        "Cost Awareness",
+        "Financial MAS",
+        "Coordination",
+        "Taxonomy"
+      ],
+      "title_zh": "面向可靠评估的金融 LLM 多智能体系统：分类、协调优先与成本意识",
+      "category_en": "Evaluation & Cost Efficiency",
+      "summary_en": "A paper on reliable evaluation of financial LLM multi-agent systems, emphasizing taxonomy, coordination primacy and cost awareness.",
+      "problem_en": "Financial MAS evaluation must account for coordination quality, reliability and cost rather than isolated answer accuracy only.",
+      "method_en": "It proposes an evaluation taxonomy and highlights coordination and cost-awareness as central dimensions.",
+      "contribution_en": "It enriches the evaluation and cost-efficiency branch of the platform.",
+      "limitation_en": "It is domain-specific and financial tasks may not generalize to all MAS scenarios."
+    },
+    {
+      "id": "P09",
+      "title": "ValueFlow: Measuring the Propagation of Value Perturbations in Multi-Agent LLM Systems",
+      "year": 2026,
+      "category": "鲁棒性、可靠性与系统诊断",
+      "source": "arXiv:2602.08567",
+      "url": "https://arxiv.org/abs/2602.08567",
+      "pdf": "papers/09_ValueFlow.pdf",
+      "authors": "Jinnuo Liu, Chuke Liu, Hua Shen",
+      "summary": "该论文研究多智能体 LLM 系统中 value perturbation 如何通过交互传播，提出 ValueFlow 框架、56-value dataset、β-susceptibility 和 system susceptibility 指标。",
+      "problem": "价值对齐通常在单模型上评估，但多 Agent 交互中价值扰动如何传播仍不清楚。",
+      "method": "通过扰动评估框架和 LLM-as-a-judge 协议，分解 agent-level response behavior 和 system-level structural effects。",
+      "contribution": "适合放在“错误传播、价值漂移、网络拓扑影响、系统级可靠性”节点下。",
+      "limitation": "价值评估依赖 LLM-as-a-judge，且不同模型、prompt persona 和网络结构会带来差异。",
+      "tags": [
+        "Value Drift",
+        "Perturbation",
+        "Reliability",
+        "Topology",
+        "LLM-as-a-judge"
+      ],
+      "title_zh": "ValueFlow：测量多智能体 LLM 系统中价值扰动的传播",
+      "category_en": "Robustness, Reliability & Diagnosis",
+      "summary_en": "ValueFlow measures how value perturbations propagate through multi-agent LLM systems.",
+      "problem_en": "Small changes in one agent or message may spread through the system and affect final behavior or value alignment.",
+      "method_en": "It analyzes propagation paths of value perturbations in multi-agent interactions.",
+      "contribution_en": "It supports the reliability branch by modeling systemic influence and error propagation.",
+      "limitation_en": "It focuses on value perturbation and may need integration with broader failure diagnosis and cost metrics."
+    },
+    {
+      "id": "P10",
+      "title": "DiLLS: Interactive Diagnosis of LLM-based Multi-agent Systems via Layered Summary of Agent Behaviors",
+      "year": 2026,
+      "category": "鲁棒性、可靠性与系统诊断",
+      "source": "arXiv:2602.05446",
+      "url": "https://arxiv.org/abs/2602.05446",
+      "pdf": "papers/10_DiLLS.pdf",
+      "authors": "Rui Sheng, Yukun Yang, Chuhan Shi, Yanna Lin, Zixin Chen, Huamin Qu",
+      "summary": "该论文关注 LLM-MAS 的交互式诊断，通过 layered summary 将 agent 行为组织为 activities、actions、operations，帮助开发者理解规划、执行和失败原因。",
+      "problem": "多智能体行为复杂，系统失败时开发者难以从原始日志中定位根因。",
+      "method": "构建多层行为摘要并支持自然语言交互式诊断。",
+      "contribution": "适合放在“失败诊断、行为可解释性、调试工具、Agent 日志分析”节点下。",
+      "limitation": "更偏 HCI 与可视分析工具，是否能自动修复问题仍需与优化方法结合。",
+      "tags": [
+        "Diagnosis",
+        "Explainability",
+        "Layered Summary",
+        "Agent Behaviors",
+        "Visualization"
+      ],
+      "title_zh": "DiLLS：基于智能体行为分层摘要的 LLM 多智能体系统交互式诊断",
+      "category_en": "Robustness, Reliability & Diagnosis",
+      "summary_en": "DiLLS provides interactive diagnosis for LLM-based multi-agent systems by summarizing agent behavior into layers such as activities, actions and operations.",
+      "problem_en": "Developers struggle to diagnose failures in complex LLM-MAS because raw logs are long and agent behaviors are difficult to interpret.",
+      "method_en": "It builds layered summaries of agent behaviors and supports interactive diagnosis.",
+      "contribution_en": "It directly supports the system diagnosis branch and can inspire the platform's report and visualization design.",
+      "limitation_en": "It focuses on diagnosis and does not itself solve architectural optimization or memory consistency."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N0",
+      "name": "LLM-MAS",
+      "type": "ResearchDirection",
+      "category": "中心主题",
+      "description": "大语言模型驱动的多智能体系统，是本调研和网站的中心研究方向。",
+      "importance": 5,
+      "related_papers": [],
+      "name_en": "LLM-MAS",
+      "category_en": "Central Topic",
+      "type_en": "Research Direction",
+      "description_en": "The central research direction of this platform: LLM-based multi-agent systems."
+    },
+    {
+      "id": "C1",
+      "name": "总综述与研究框架",
+      "type": "Category",
+      "category": "研究框架",
+      "description": "用于建立 LLM-MAS 的总体概念、分类、挑战和应用边界。",
+      "importance": 4,
+      "related_papers": [],
+      "name_en": "Survey & Research Framework",
+      "category_en": "Research Framework",
+      "type_en": "Category",
+      "description_en": "Top-level surveys and frameworks that define concepts, taxonomies, challenges and application boundaries."
+    },
+    {
+      "id": "C2",
+      "name": "协作机制与通信机制",
+      "type": "Category",
+      "category": "协作通信",
+      "description": "研究 Agent 之间如何分工、协作、通信、协商和形成集体智能。",
+      "importance": 5,
+      "related_papers": [],
+      "name_en": "Collaboration & Communication",
+      "category_en": "Collaboration Communication",
+      "type_en": "Category",
+      "description_en": "Mechanisms by which agents communicate, divide labor, coordinate, negotiate and form collective intelligence."
+    },
+    {
+      "id": "C3",
+      "name": "记忆机制与一致性",
+      "type": "Category",
+      "category": "记忆机制",
+      "description": "研究 Agent 如何持久化、管理和读取记忆，以及多 Agent 间状态一致性。",
+      "importance": 5,
+      "related_papers": [],
+      "name_en": "Memory & Consistency",
+      "category_en": "Memory Mechanism",
+      "type_en": "Category",
+      "description_en": "How agents persist, retrieve, update and synchronize memory across tasks and agents."
+    },
+    {
+      "id": "C4",
+      "name": "评估体系与成本效率",
+      "type": "Category",
+      "category": "评估成本",
+      "description": "研究长期任务、真实环境、token 成本、性能/成本比和可信评估。",
+      "importance": 5,
+      "related_papers": [],
+      "name_en": "Evaluation & Cost Efficiency",
+      "category_en": "Evaluation Cost",
+      "type_en": "Category",
+      "description_en": "Evaluation dimensions including long-horizon tasks, real environments, token cost and cost-performance ratio."
+    },
+    {
+      "id": "C5",
+      "name": "鲁棒性、可靠性与系统诊断",
+      "type": "Category",
+      "category": "可靠性",
+      "description": "研究系统扰动、错误传播、失败诊断、价值漂移与安全问题。",
+      "importance": 5,
+      "related_papers": [],
+      "name_en": "Robustness, Reliability & Diagnosis",
+      "category_en": "Reliability",
+      "type_en": "Category",
+      "description_en": "Robustness, reliability, failure propagation, diagnosis and safety issues in LLM-MAS."
+    },
+    {
+      "id": "C6",
+      "name": "自动文献综述与知识图谱生成",
+      "type": "Category",
+      "category": "知识图谱",
+      "description": "将论文、技术方法、问题和指标结构化为可交互知识图谱。",
+      "importance": 3,
+      "related_papers": [],
+      "name_en": "Auto Survey & Knowledge Graph",
+      "category_en": "Knowledge Graph",
+      "type_en": "Category",
+      "description_en": "Structuring papers, methods, problems and metrics as interactive research knowledge graphs."
+    },
+    {
+      "id": "C7",
+      "name": "软件工程与代码生成应用",
+      "type": "Category",
+      "category": "应用场景",
+      "description": "面向代码生成、项目管理、开发流程等软件工程任务的 MAS 应用。",
+      "importance": 3,
+      "related_papers": [],
+      "name_en": "Software Engineering & Code Generation",
+      "category_en": "Application Scenario",
+      "type_en": "Category",
+      "description_en": "LLM-MAS applications in code generation, project management and software engineering workflows."
+    },
+    {
+      "id": "C8",
+      "name": "社会仿真与行业应用",
+      "type": "Category",
+      "category": "应用场景",
+      "description": "面向金融、市场、舆论、教育、供应链等多角色复杂社会系统仿真。",
+      "importance": 3,
+      "related_papers": [],
+      "name_en": "Social Simulation & Industry Applications",
+      "category_en": "Application Scenario",
+      "type_en": "Category",
+      "description_en": "Applications in finance, market research, public opinion, education, supply chains and social simulation."
+    },
+    {
+      "id": "M1",
+      "name": "Role-based Collaboration",
+      "type": "Method",
+      "category": "协作通信",
+      "description": "通过给不同 Agent 分配角色和职责实现任务分解与协同。",
+      "importance": 3,
+      "related_papers": [
+        "P03"
+      ],
+      "name_en": "Role-based Collaboration",
+      "category_en": "Collaboration Communication",
+      "type_en": "Method",
+      "description_en": "This node represents Role-based Collaboration in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M2",
+      "name": "Coordination Protocol",
+      "type": "Method",
+      "category": "协作通信",
+      "description": "定义 Agent 之间通信顺序、消息内容、协商方式和决策规则。",
+      "importance": 5,
+      "related_papers": [
+        "P03",
+        "P04",
+        "P05",
+        "P08"
+      ],
+      "name_en": "Coordination Protocol",
+      "category_en": "Collaboration Communication",
+      "type_en": "Method",
+      "description_en": "This node represents Coordination Protocol in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M3",
+      "name": "Communication Topology",
+      "type": "Method",
+      "category": "协作通信",
+      "description": "描述 Agent 间信息传播结构，如中心式、分布式、层级式、点对点或混合式。",
+      "importance": 5,
+      "related_papers": [
+        "P04",
+        "P05",
+        "P07",
+        "P09"
+      ],
+      "name_en": "Communication Topology",
+      "category_en": "Collaboration Communication",
+      "type_en": "Method",
+      "description_en": "This node represents Communication Topology in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M4",
+      "name": "Five Ws Communication",
+      "type": "Method",
+      "category": "协作通信",
+      "description": "从 Who、Whom、When、What、Why 五个问题组织通信机制。",
+      "importance": 4,
+      "related_papers": [
+        "P05"
+      ],
+      "name_en": "Five Ws Communication",
+      "category_en": "Collaboration Communication",
+      "type_en": "Method",
+      "description_en": "This node represents Five Ws Communication in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M5",
+      "name": "Write-Manage-Read Memory Loop",
+      "type": "Method",
+      "category": "记忆机制",
+      "description": "把 Agent 记忆表示为写入、管理、读取的闭环流程。",
+      "importance": 5,
+      "related_papers": [
+        "P06"
+      ],
+      "name_en": "Write-Manage-Read Memory Loop",
+      "category_en": "Memory Mechanism",
+      "type_en": "Method",
+      "description_en": "This node represents Write-Manage-Read Memory Loop in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M6",
+      "name": "Retrieval-Augmented Memory",
+      "type": "Method",
+      "category": "记忆机制",
+      "description": "使用向量库、文档库或图数据库进行长期记忆检索。",
+      "importance": 4,
+      "related_papers": [
+        "P06"
+      ],
+      "name_en": "Retrieval-Augmented Memory",
+      "category_en": "Memory Mechanism",
+      "type_en": "Method",
+      "description_en": "This node represents Retrieval-Augmented Memory in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M7",
+      "name": "Reflective Self-Improvement",
+      "type": "Method",
+      "category": "记忆机制",
+      "description": "通过反思历史经验和失败案例提升后续行为质量。",
+      "importance": 3,
+      "related_papers": [
+        "P06"
+      ],
+      "name_en": "Reflective Self-Improvement",
+      "category_en": "Memory Mechanism",
+      "type_en": "Method",
+      "description_en": "This node represents Reflective Self-Improvement in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M8",
+      "name": "Topology Generator",
+      "type": "Method",
+      "category": "鲁棒性",
+      "description": "自动生成更具韧性的多智能体通信拓扑。",
+      "importance": 4,
+      "related_papers": [
+        "P07"
+      ],
+      "name_en": "Topology Generator",
+      "category_en": "鲁棒性",
+      "type_en": "Method",
+      "description_en": "This node represents Topology Generator in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M9",
+      "name": "Topology-aware Prompt Optimization",
+      "type": "Method",
+      "category": "鲁棒性",
+      "description": "根据 Agent 的连接关系和交互上下文优化 prompt。",
+      "importance": 4,
+      "related_papers": [
+        "P07"
+      ],
+      "name_en": "Topology-aware Prompt Optimization",
+      "category_en": "鲁棒性",
+      "type_en": "Method",
+      "description_en": "This node represents Topology-aware Prompt Optimization in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M10",
+      "name": "LLM-as-a-judge Evaluation",
+      "type": "Method",
+      "category": "评估成本",
+      "description": "使用 LLM 评判 agent 输出或系统行为的质量、价值或偏移。",
+      "importance": 3,
+      "related_papers": [
+        "P09"
+      ],
+      "name_en": "LLM-as-a-judge Evaluation",
+      "category_en": "Evaluation Cost",
+      "type_en": "Method",
+      "description_en": "This node represents LLM-as-a-judge Evaluation in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M11",
+      "name": "Layered Summary",
+      "type": "Method",
+      "category": "系统诊断",
+      "description": "把 Agent 行为分层为 activities、actions、operations 以支持诊断。",
+      "importance": 4,
+      "related_papers": [
+        "P10"
+      ],
+      "name_en": "Layered Summary",
+      "category_en": "System Diagnosis",
+      "type_en": "Method",
+      "description_en": "This node represents Layered Summary in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M12",
+      "name": "Coordination Breakeven Spread",
+      "type": "Metric",
+      "category": "评估成本",
+      "description": "判断多 Agent 协调收益是否超过交易成本或系统成本的指标。",
+      "importance": 4,
+      "related_papers": [
+        "P08"
+      ],
+      "name_en": "Coordination Breakeven Spread",
+      "category_en": "Evaluation Cost",
+      "type_en": "Metric",
+      "description_en": "This node represents Coordination Breakeven Spread in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M13",
+      "name": "β-susceptibility",
+      "type": "Metric",
+      "category": "鲁棒性",
+      "description": "度量单个 Agent 对受扰动同伴信号的敏感度。",
+      "importance": 4,
+      "related_papers": [
+        "P09"
+      ],
+      "name_en": "β-susceptibility",
+      "category_en": "鲁棒性",
+      "type_en": "Metric",
+      "description_en": "This node represents β-susceptibility in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "M14",
+      "name": "System Susceptibility",
+      "type": "Metric",
+      "category": "鲁棒性",
+      "description": "度量节点级扰动如何影响系统最终输出。",
+      "importance": 4,
+      "related_papers": [
+        "P09"
+      ],
+      "name_en": "System Susceptibility",
+      "category_en": "鲁棒性",
+      "type_en": "Metric",
+      "description_en": "This node represents System Susceptibility in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "PBL1",
+      "name": "Token Cost",
+      "type": "Problem",
+      "category": "评估成本",
+      "description": "Agent 数量和交互轮次增加会显著提高 token 消耗和模型调用成本。",
+      "importance": 5,
+      "related_papers": [],
+      "name_en": "Token Cost",
+      "category_en": "Evaluation Cost",
+      "type_en": "Problem",
+      "description_en": "This node represents Token Cost in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "PBL2",
+      "name": "Coordination Overhead",
+      "type": "Problem",
+      "category": "评估成本",
+      "description": "多 Agent 协作需要额外协调，可能抵消性能收益。",
+      "importance": 5,
+      "related_papers": [
+        "P03",
+        "P04",
+        "P08"
+      ],
+      "name_en": "Coordination Overhead",
+      "category_en": "Evaluation Cost",
+      "type_en": "Problem",
+      "description_en": "This node represents Coordination Overhead in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "PBL3",
+      "name": "Memory Consistency",
+      "type": "Problem",
+      "category": "记忆机制",
+      "description": "共享或分布式记忆中可能出现状态不一致、过时事实、覆盖写入和冲突。",
+      "importance": 5,
+      "related_papers": [
+        "P06"
+      ],
+      "name_en": "Memory Consistency",
+      "category_en": "Memory Mechanism",
+      "type_en": "Problem",
+      "description_en": "This node represents Memory Consistency in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "PBL4",
+      "name": "Agent Failure",
+      "type": "Problem",
+      "category": "鲁棒性",
+      "description": "部分 Agent 失效、偏离或输出错误会影响整体系统。",
+      "importance": 5,
+      "related_papers": [
+        "P07",
+        "P10"
+      ],
+      "name_en": "Agent Failure",
+      "category_en": "鲁棒性",
+      "type_en": "Problem",
+      "description_en": "This node represents Agent Failure in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "PBL5",
+      "name": "Value Drift",
+      "type": "Problem",
+      "category": "鲁棒性",
+      "description": "多 Agent 交互中价值取向可能随扰动和拓扑传播发生偏移。",
+      "importance": 4,
+      "related_papers": [
+        "P09"
+      ],
+      "name_en": "Value Drift",
+      "category_en": "鲁棒性",
+      "type_en": "Problem",
+      "description_en": "This node represents Value Drift in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "PBL6",
+      "name": "Evaluation Bias",
+      "type": "Problem",
+      "category": "评估成本",
+      "description": "评估过程中的前视偏差、生存者偏差、过拟合和成本忽略会扭曲系统效果。",
+      "importance": 4,
+      "related_papers": [
+        "P08"
+      ],
+      "name_en": "Evaluation Bias",
+      "category_en": "Evaluation Cost",
+      "type_en": "Problem",
+      "description_en": "This node represents Evaluation Bias in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "PBL7",
+      "name": "Scalability",
+      "type": "Problem",
+      "category": "协作通信",
+      "description": "随着 Agent 数量、任务复杂度和通信轮次上升，系统可扩展性下降。",
+      "importance": 4,
+      "related_papers": [
+        "P04"
+      ],
+      "name_en": "Scalability",
+      "category_en": "Collaboration Communication",
+      "type_en": "Problem",
+      "description_en": "This node represents Scalability in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "PBL8",
+      "name": "Failure Diagnosis",
+      "type": "Problem",
+      "category": "系统诊断",
+      "description": "多智能体日志复杂，失败根因难以定位。",
+      "importance": 4,
+      "related_papers": [
+        "P10"
+      ],
+      "name_en": "Failure Diagnosis",
+      "category_en": "System Diagnosis",
+      "type_en": "Problem",
+      "description_en": "This node represents Failure Diagnosis in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "P01",
+      "name": "Large Language Model based Multi-Agents: A Survey of Progress and Challenges",
+      "type": "Paper",
+      "category": "总综述与研究框架",
+      "description": "该综述从 LLM 多智能体系统的应用领域、环境模拟、Agent Profile、通信机制、能力增长机制、数据集和挑战等方面提供整体框架，是搭建 LLM-MAS 调研知识图谱的骨架论文。",
+      "importance": 3,
+      "related_papers": [
+        "P01"
+      ],
+      "name_en": "Large Language Model based Multi-Agents: A Survey of Progress and Challenges",
+      "category_en": "Survey & Research Framework",
+      "type_en": "Paper",
+      "description_en": "This node represents Large Language Model based Multi-Agents: A Survey of Progress and Challenges in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "P02",
+      "name": "A Survey on LLM-based Multi-Agent System: Recent Advances and New Frontiers in Application",
+      "type": "Paper",
+      "category": "总综述与研究框架",
+      "description": "该论文在已有 LLM-MAS 综述基础上进一步拓展新应用和新前沿，适合用于补充应用场景、研究趋势和未来问题。",
+      "importance": 3,
+      "related_papers": [
+        "P02"
+      ],
+      "name_en": "A Survey on LLM-based Multi-Agent System: Recent Advances and New Frontiers in Application",
+      "category_en": "Survey & Research Framework",
+      "type_en": "Paper",
+      "description_en": "This node represents A Survey on LLM-based Multi-Agent System: Recent Advances and New Frontiers in Application in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "P03",
+      "name": "Multi-Agent Collaboration Mechanisms: A Survey of LLMs",
+      "type": "Paper",
+      "category": "协作机制与通信机制",
+      "description": "该综述聚焦多智能体协作机制，从参与者、协作类型、组织结构、策略和协调协议等维度描述 LLM-MAS 的协作方式。",
+      "importance": 3,
+      "related_papers": [
+        "P03"
+      ],
+      "name_en": "Multi-Agent Collaboration Mechanisms: A Survey of LLMs",
+      "category_en": "Collaboration & Communication",
+      "type_en": "Paper",
+      "description_en": "This node represents Multi-Agent Collaboration Mechanisms: A Survey of LLMs in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "P04",
+      "name": "Beyond Self-Talk: A Communication-Centric Survey of LLM-Based Multi-Agent Systems",
+      "type": "Paper",
+      "category": "协作机制与通信机制",
+      "description": "该论文从通信中心视角审视 LLM-MAS，将通信拆分为系统级通信和系统内部通信，强调 architecture、goals、protocols、strategies、paradigms、objects 和 content。",
+      "importance": 3,
+      "related_papers": [
+        "P04"
+      ],
+      "name_en": "Beyond Self-Talk: A Communication-Centric Survey of LLM-Based Multi-Agent Systems",
+      "category_en": "Collaboration & Communication",
+      "type_en": "Paper",
+      "description_en": "This node represents Beyond Self-Talk: A Communication-Centric Survey of LLM-Based Multi-Agent Systems in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "P05",
+      "name": "The Five Ws of Multi-Agent Communication: Who Talks to Whom, When, What, and Why",
+      "type": "Paper",
+      "category": "协作机制与通信机制",
+      "description": "该综述将多智能体通信拆解为 Who、Whom、When、What、Why 五个问题，横跨 MARL、Emergent Language 和 LLM Agents。",
+      "importance": 3,
+      "related_papers": [
+        "P05"
+      ],
+      "name_en": "The Five Ws of Multi-Agent Communication: Who Talks to Whom, When, What, and Why",
+      "category_en": "Collaboration & Communication",
+      "type_en": "Paper",
+      "description_en": "This node represents The Five Ws of Multi-Agent Communication: Who Talks to Whom, When, What, and Why in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "P06",
+      "name": "Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers",
+      "type": "Paper",
+      "category": "记忆机制与一致性",
+      "description": "该综述把 Agent Memory 抽象为 write-manage-read 循环，并从时间范围、表示基底、控制策略三个维度建立分类，讨论压缩、检索增强、反思、虚拟上下文和学习式管理等机制。",
+      "importance": 3,
+      "related_papers": [
+        "P06"
+      ],
+      "name_en": "Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers",
+      "category_en": "Memory & Consistency",
+      "type_en": "Paper",
+      "description_en": "This node represents Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "P07",
+      "name": "ResMAS: Resilience Optimization in LLM-based Multi-agent Systems",
+      "type": "Paper",
+      "category": "鲁棒性、可靠性与系统诊断",
+      "description": "该论文研究 LLM-MAS 在 agent failure 等扰动下的韧性，指出通信拓扑和 prompt 设计会显著影响系统鲁棒性，并提出拓扑生成与拓扑感知 prompt 优化。",
+      "importance": 3,
+      "related_papers": [
+        "P07"
+      ],
+      "name_en": "ResMAS: Resilience Optimization in LLM-based Multi-agent Systems",
+      "category_en": "Robustness, Reliability & Diagnosis",
+      "type_en": "Paper",
+      "description_en": "This node represents ResMAS: Resilience Optimization in LLM-based Multi-agent Systems in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "P08",
+      "name": "Toward Reliable Evaluation of LLM-Based Financial Multi-Agent Systems: Taxonomy, Coordination Primacy, and Cost Awareness",
+      "type": "Paper",
+      "category": "评估体系与成本效率",
+      "description": "该论文面向金融交易 LLM-MAS，提出架构模式、协调机制、记忆架构和工具集成四维分类，强调 coordination primacy 和 cost awareness，并指出金融 MAS 评估中的五类常见失败。",
+      "importance": 3,
+      "related_papers": [
+        "P08"
+      ],
+      "name_en": "Toward Reliable Evaluation of LLM-Based Financial Multi-Agent Systems: Taxonomy, Coordination Primacy, and Cost Awareness",
+      "category_en": "Evaluation & Cost Efficiency",
+      "type_en": "Paper",
+      "description_en": "This node represents Toward Reliable Evaluation of LLM-Based Financial Multi-Agent Systems: Taxonomy, Coordination Primacy, and Cost Awareness in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "P09",
+      "name": "ValueFlow: Measuring the Propagation of Value Perturbations in Multi-Agent LLM Systems",
+      "type": "Paper",
+      "category": "鲁棒性、可靠性与系统诊断",
+      "description": "该论文研究多智能体 LLM 系统中 value perturbation 如何通过交互传播，提出 ValueFlow 框架、56-value dataset、β-susceptibility 和 system susceptibility 指标。",
+      "importance": 3,
+      "related_papers": [
+        "P09"
+      ],
+      "name_en": "ValueFlow: Measuring the Propagation of Value Perturbations in Multi-Agent LLM Systems",
+      "category_en": "Robustness, Reliability & Diagnosis",
+      "type_en": "Paper",
+      "description_en": "This node represents ValueFlow: Measuring the Propagation of Value Perturbations in Multi-Agent LLM Systems in the LLM-MAS research knowledge graph."
+    },
+    {
+      "id": "P10",
+      "name": "DiLLS: Interactive Diagnosis of LLM-based Multi-agent Systems via Layered Summary of Agent Behaviors",
+      "type": "Paper",
+      "category": "鲁棒性、可靠性与系统诊断",
+      "description": "该论文关注 LLM-MAS 的交互式诊断，通过 layered summary 将 agent 行为组织为 activities、actions、operations，帮助开发者理解规划、执行和失败原因。",
+      "importance": 3,
+      "related_papers": [
+        "P10"
+      ],
+      "name_en": "DiLLS: Interactive Diagnosis of LLM-based Multi-agent Systems via Layered Summary of Agent Behaviors",
+      "category_en": "Robustness, Reliability & Diagnosis",
+      "type_en": "Paper",
+      "description_en": "This node represents DiLLS: Interactive Diagnosis of LLM-based Multi-agent Systems via Layered Summary of Agent Behaviors in the LLM-MAS research knowledge graph."
+    }
+  ],
+  "edges": [
+    {
+      "source": "N0",
+      "target": "C1",
+      "relation": "includes",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "includes",
+      "evidence_en": ""
+    },
+    {
+      "source": "N0",
+      "target": "C2",
+      "relation": "includes",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "includes",
+      "evidence_en": ""
+    },
+    {
+      "source": "N0",
+      "target": "C3",
+      "relation": "includes",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "includes",
+      "evidence_en": ""
+    },
+    {
+      "source": "N0",
+      "target": "C4",
+      "relation": "includes",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "includes",
+      "evidence_en": ""
+    },
+    {
+      "source": "N0",
+      "target": "C5",
+      "relation": "includes",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "includes",
+      "evidence_en": ""
+    },
+    {
+      "source": "N0",
+      "target": "C6",
+      "relation": "includes",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "includes",
+      "evidence_en": ""
+    },
+    {
+      "source": "N0",
+      "target": "C7",
+      "relation": "includes",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "includes",
+      "evidence_en": ""
+    },
+    {
+      "source": "N0",
+      "target": "C8",
+      "relation": "includes",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "includes",
+      "evidence_en": ""
+    },
+    {
+      "source": "C1",
+      "target": "P01",
+      "relation": "contains_paper",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "contains_paper",
+      "evidence_en": ""
+    },
+    {
+      "source": "C1",
+      "target": "P02",
+      "relation": "contains_paper",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "contains_paper",
+      "evidence_en": ""
+    },
+    {
+      "source": "C2",
+      "target": "P03",
+      "relation": "contains_paper",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "contains_paper",
+      "evidence_en": ""
+    },
+    {
+      "source": "C2",
+      "target": "P04",
+      "relation": "contains_paper",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "contains_paper",
+      "evidence_en": ""
+    },
+    {
+      "source": "C2",
+      "target": "P05",
+      "relation": "contains_paper",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "contains_paper",
+      "evidence_en": ""
+    },
+    {
+      "source": "C3",
+      "target": "P06",
+      "relation": "contains_paper",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "contains_paper",
+      "evidence_en": ""
+    },
+    {
+      "source": "C5",
+      "target": "P07",
+      "relation": "contains_paper",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "contains_paper",
+      "evidence_en": ""
+    },
+    {
+      "source": "C4",
+      "target": "P08",
+      "relation": "contains_paper",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "contains_paper",
+      "evidence_en": ""
+    },
+    {
+      "source": "C5",
+      "target": "P09",
+      "relation": "contains_paper",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "contains_paper",
+      "evidence_en": ""
+    },
+    {
+      "source": "C5",
+      "target": "P10",
+      "relation": "contains_paper",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "contains_paper",
+      "evidence_en": ""
+    },
+    {
+      "source": "C2",
+      "target": "M1",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C2",
+      "target": "M2",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C2",
+      "target": "M3",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C2",
+      "target": "M4",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C3",
+      "target": "M5",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C3",
+      "target": "M6",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C3",
+      "target": "M7",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C5",
+      "target": "M8",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C5",
+      "target": "M9",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C4",
+      "target": "M10",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C5",
+      "target": "M11",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C4",
+      "target": "M12",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C5",
+      "target": "M13",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C5",
+      "target": "M14",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C4",
+      "target": "PBL1",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C4",
+      "target": "PBL2",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C3",
+      "target": "PBL3",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C5",
+      "target": "PBL4",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C5",
+      "target": "PBL5",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C4",
+      "target": "PBL6",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C2",
+      "target": "PBL7",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "C5",
+      "target": "PBL8",
+      "relation": "has_node",
+      "evidence": "",
+      "paper_id": null,
+      "relation_en": "has_node",
+      "evidence_en": ""
+    },
+    {
+      "source": "P01",
+      "target": "C1",
+      "relation": "surveys",
+      "evidence": "建立 LLM-MAS 进展与挑战的总体框架。",
+      "paper_id": "P01",
+      "relation_en": "surveys",
+      "evidence_en": "建立 LLM-MAS 进展与挑战的总体框架。"
+    },
+    {
+      "source": "P02",
+      "target": "C1",
+      "relation": "surveys",
+      "evidence": "补充近期应用和新前沿。",
+      "paper_id": "P02",
+      "relation_en": "surveys",
+      "evidence_en": "补充近期应用和新前沿。"
+    },
+    {
+      "source": "P03",
+      "target": "M1",
+      "relation": "summarizes",
+      "evidence": "总结角色、合作类型、结构、策略与协调协议。",
+      "paper_id": "P03",
+      "relation_en": "summarizes",
+      "evidence_en": "总结角色、合作类型、结构、策略与协调协议。"
+    },
+    {
+      "source": "P03",
+      "target": "M2",
+      "relation": "summarizes",
+      "evidence": "将协调协议作为协作机制核心维度。",
+      "paper_id": "P03",
+      "relation_en": "summarizes",
+      "evidence_en": "将协调协议作为协作机制核心维度。"
+    },
+    {
+      "source": "P04",
+      "target": "M2",
+      "relation": "emphasizes",
+      "evidence": "从通信中心框架讨论协议、策略和安全。",
+      "paper_id": "P04",
+      "relation_en": "emphasizes",
+      "evidence_en": "从通信中心框架讨论协议、策略和安全。"
+    },
+    {
+      "source": "P04",
+      "target": "PBL7",
+      "relation": "identifies",
+      "evidence": "指出通信效率、安全、benchmark 和可扩展性挑战。",
+      "paper_id": "P04",
+      "relation_en": "identifies",
+      "evidence_en": "指出通信效率、安全、benchmark 和可扩展性挑战。"
+    },
+    {
+      "source": "P05",
+      "target": "M4",
+      "relation": "proposes_framework",
+      "evidence": "用 Five Ws 组织通信研究。",
+      "paper_id": "P05",
+      "relation_en": "proposes_framework",
+      "evidence_en": "用 Five Ws 组织通信研究。"
+    },
+    {
+      "source": "P06",
+      "target": "M5",
+      "relation": "formalizes",
+      "evidence": "把记忆机制形式化为 write-manage-read 循环。",
+      "paper_id": "P06",
+      "relation_en": "formalizes",
+      "evidence_en": "把记忆机制形式化为 write-manage-read 循环。"
+    },
+    {
+      "source": "P06",
+      "target": "M6",
+      "relation": "summarizes",
+      "evidence": "总结检索增强存储作为重要记忆机制。",
+      "paper_id": "P06",
+      "relation_en": "summarizes",
+      "evidence_en": "总结检索增强存储作为重要记忆机制。"
+    },
+    {
+      "source": "P06",
+      "target": "M7",
+      "relation": "summarizes",
+      "evidence": "总结反思式自我改进。",
+      "paper_id": "P06",
+      "relation_en": "summarizes",
+      "evidence_en": "总结反思式自我改进。"
+    },
+    {
+      "source": "P06",
+      "target": "PBL3",
+      "relation": "addresses",
+      "evidence": "讨论 contradiction handling 和多 Agent teamwork 的工程现实。",
+      "paper_id": "P06",
+      "relation_en": "addresses",
+      "evidence_en": "讨论 contradiction handling 和多 Agent teamwork 的工程现实。"
+    },
+    {
+      "source": "P07",
+      "target": "M8",
+      "relation": "proposes",
+      "evidence": "用强化学习生成韧性拓扑。",
+      "paper_id": "P07",
+      "relation_en": "proposes",
+      "evidence_en": "用强化学习生成韧性拓扑。"
+    },
+    {
+      "source": "P07",
+      "target": "M9",
+      "relation": "proposes",
+      "evidence": "根据通信拓扑优化 agent prompt。",
+      "paper_id": "P07",
+      "relation_en": "proposes",
+      "evidence_en": "根据通信拓扑优化 agent prompt。"
+    },
+    {
+      "source": "P07",
+      "target": "PBL4",
+      "relation": "addresses",
+      "evidence": "针对 agent failure 等扰动提升系统韧性。",
+      "paper_id": "P07",
+      "relation_en": "addresses",
+      "evidence_en": "针对 agent failure 等扰动提升系统韧性。"
+    },
+    {
+      "source": "P08",
+      "target": "M12",
+      "relation": "proposes",
+      "evidence": "提出 CBS 评估协调收益是否覆盖成本。",
+      "paper_id": "P08",
+      "relation_en": "proposes",
+      "evidence_en": "提出 CBS 评估协调收益是否覆盖成本。"
+    },
+    {
+      "source": "P08",
+      "target": "PBL6",
+      "relation": "identifies",
+      "evidence": "指出金融 MAS 评估中的多类失败。",
+      "paper_id": "P08",
+      "relation_en": "identifies",
+      "evidence_en": "指出金融 MAS 评估中的多类失败。"
+    },
+    {
+      "source": "P09",
+      "target": "M13",
+      "relation": "proposes_metric",
+      "evidence": "衡量 Agent 对扰动信号的敏感度。",
+      "paper_id": "P09",
+      "relation_en": "proposes_metric",
+      "evidence_en": "衡量 Agent 对扰动信号的敏感度。"
+    },
+    {
+      "source": "P09",
+      "target": "M14",
+      "relation": "proposes_metric",
+      "evidence": "衡量节点扰动对系统输出的影响。",
+      "paper_id": "P09",
+      "relation_en": "proposes_metric",
+      "evidence_en": "衡量节点扰动对系统输出的影响。"
+    },
+    {
+      "source": "P09",
+      "target": "PBL5",
+      "relation": "addresses",
+      "evidence": "研究 value perturbation 在多 Agent 系统中的传播。",
+      "paper_id": "P09",
+      "relation_en": "addresses",
+      "evidence_en": "研究 value perturbation 在多 Agent 系统中的传播。"
+    },
+    {
+      "source": "P10",
+      "target": "M11",
+      "relation": "proposes",
+      "evidence": "分层摘要 Agent 行为以支持交互式诊断。",
+      "paper_id": "P10",
+      "relation_en": "proposes",
+      "evidence_en": "分层摘要 Agent 行为以支持交互式诊断。"
+    },
+    {
+      "source": "P10",
+      "target": "PBL8",
+      "relation": "addresses",
+      "evidence": "帮助开发者定位多智能体系统失败原因。",
+      "paper_id": "P10",
+      "relation_en": "addresses",
+      "evidence_en": "帮助开发者定位多智能体系统失败原因。"
+    },
+    {
+      "source": "M2",
+      "target": "PBL2",
+      "relation": "may_reduce",
+      "evidence": "合理协议可降低协调开销。",
+      "paper_id": null,
+      "relation_en": "may_reduce",
+      "evidence_en": "合理协议可降低协调开销。"
+    },
+    {
+      "source": "M3",
+      "target": "PBL1",
+      "relation": "influences",
+      "evidence": "拓扑结构影响通信成本和 token 消耗。",
+      "paper_id": null,
+      "relation_en": "influences",
+      "evidence_en": "拓扑结构影响通信成本和 token 消耗。"
+    },
+    {
+      "source": "M3",
+      "target": "PBL4",
+      "relation": "influences",
+      "evidence": "拓扑结构影响 agent failure 下的鲁棒性。",
+      "paper_id": null,
+      "relation_en": "influences",
+      "evidence_en": "拓扑结构影响 agent failure 下的鲁棒性。"
+    },
+    {
+      "source": "M5",
+      "target": "PBL3",
+      "relation": "needs",
+      "evidence": "记忆管理需要一致性维护和冲突处理。",
+      "paper_id": null,
+      "relation_en": "needs",
+      "evidence_en": "记忆管理需要一致性维护和冲突处理。"
+    },
+    {
+      "source": "M6",
+      "target": "PBL1",
+      "relation": "may_reduce",
+      "evidence": "精准检索可减少上下文冗余和 token 消耗。",
+      "paper_id": null,
+      "relation_en": "may_reduce",
+      "evidence_en": "精准检索可减少上下文冗余和 token 消耗。"
+    },
+    {
+      "source": "M11",
+      "target": "PBL8",
+      "relation": "supports",
+      "evidence": "分层行为摘要支持失败定位。",
+      "paper_id": null,
+      "relation_en": "supports",
+      "evidence_en": "分层行为摘要支持失败定位。"
+    },
+    {
+      "source": "PBL2",
+      "target": "PBL1",
+      "relation": "causes",
+      "evidence": "协调过程常常带来额外 token 成本。",
+      "paper_id": null,
+      "relation_en": "causes",
+      "evidence_en": "协调过程常常带来额外 token 成本。"
+    },
+    {
+      "source": "PBL4",
+      "target": "PBL5",
+      "relation": "related_to",
+      "evidence": "错误、扰动和价值漂移都属于系统可靠性问题。",
+      "paper_id": null,
+      "relation_en": "is related to",
+      "evidence_en": "错误、扰动和价值漂移都属于系统可靠性问题。"
+    }
+  ]
+}

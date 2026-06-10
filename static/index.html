@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM-MAS 研究方向知识图谱平台 v3.11.7</title>
+  <link rel="stylesheet" href="/static/style.css?v=3.11.8" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">Research KG · AI Report · Figure/Table Extraction · v3.11.7</div>
+      <h1>LLM-MAS 研究方向知识图谱平台</h1>
+      <p>论文调研 · 中文/英文节点切换 · 自动标签与精读推荐 · 图表入库 · AI综述历史</p>
+    </div>
+    <nav>
+      <a href="#overview">总览</a>
+      <a href="#graph-section">知识图谱</a>
+      <a href="#papers-section">论文</a>
+      <a href="#report-section">AI报告</a>
+      <a href="#upload-section">上传/抓取</a><a href="#visuals-section">图表库</a>
+      <a href="#settings-section">API设置</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="overview" class="hero card">
+      <div class="hero-main">
+        <h2>多智能体系统论文调研与交互式知识图谱</h2>
+        <p>本版面向个人和朋友使用：API 设置保存在服务器端，所有访问者共用；论文上传后会自动打主题标签、判断相关度并给出精读/泛读/备用建议；生成的 AI 综述会自动保存到历史记录，可查看、修改、插入论文/数据库图片并删除。</p>
+        <div class="actions">
+          <button onclick="scrollToId('graph-section')">查看图谱</button>
+          <button class="ghost" onclick="scrollToId('settings-section')">配置API</button>
+        </div>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <section class="layout" id="graph-section">
+      <aside class="sidebar card">
+        <h3>筛选与搜索</h3>
+        <label class="field-label">图谱节点语言</label>
+        <div class="segmented">
+          <button id="graphZhBtn" onclick="setGraphLang('zh')">中文节点</button>
+          <button id="graphEnBtn" onclick="setGraphLang('en')">English Nodes</button>
+        </div>
+        <input id="searchBox" placeholder="搜索节点/论文/关键词，如 memory、token、通信" />
+        <div class="filter-title">论文分类</div>
+        <div id="categoryFilters" class="chips"></div>
+        <div class="filter-title">节点类型</div>
+        <div id="typeFilters" class="chips"></div>
+        <button class="wide" onclick="resetFilters()">重置筛选</button>
+        <p class="hint">点击图谱节点，右侧显示节点说明、相关论文、关系和图表。</p>
+      </aside>
+
+      <section class="card graph-card">
+        <div class="section-head">
+          <div>
+            <h2>交互式知识图谱</h2>
+            <p>节点名称支持中文/英文切换；关系和详情也会跟随切换。点击“放大图谱”可以把图谱区域展开。</p>
+          </div>
+          <div class="graph-tools"><button class="ghost" type="button" onclick="resetGraphView()">重置图谱视图</button><button class="ghost" type="button" onclick="toggleGraphExpand()">放大/退出图谱</button><div class="legend" id="legend"></div></div>
+        </div>
+        <div id="graph"></div>
+      </section>
+
+      <aside class="detail card" id="detailPanel">
+        <h3>节点详情</h3>
+        <p class="muted">点击任意节点查看详情。</p>
+      </aside>
+    </section>
+
+    <section class="card" id="papers-section">
+      <div class="section-head">
+        <div>
+          <h2>论文调研列表</h2>
+          <p>每篇论文可查看 AI/人工分析结果，也可以单独提取 PDF 图表。</p>
+        </div>
+        <div class="actions compact-actions">
+          <input id="paperSearch" placeholder="搜索论文标题/作者/标签" />
+          <button class="ghost" type="button" id="papersToggleBtn" data-collapse-target="papersBody" data-open-text="收起论文" data-closed-text="展开论文" onclick="toggleCollapse('papersBody', this)">收起论文</button>
+        </div>
+      </div>
+      <div id="papersBody" class="collapsible-body open"><div id="paperList" class="paper-grid"></div></div>
+    </section>
+
+    <section class="card" id="report-section">
+      <div class="section-head">
+        <div>
+          <h2>AI 研究发现综述生成</h2>
+          <p>选择不同论文，调用你配置的大模型 API 生成不同版本的研究发现综述；本版已取消规则版报告。</p>
+        </div>
+        <div class="actions">
+          <button onclick="selectAllPapers()">全选</button>
+          <button class="ghost" onclick="clearPaperSelection()">清空</button>
+          <select id="reportLang"><option value="zh">中文报告</option><option value="en">English Report</option></select>
+          <button onclick="generateReport()">AI生成综述</button>
+          <button class="ghost" onclick="exportReportHtml('', false)">导出HTML</button>
+          <button class="ghost" onclick="exportReportHtml('', true)">导出HTML(base64)</button>
+        </div>
+      </div>
+      <div id="reportPaperSelector" class="selector-grid"></div>
+      <div class="history-panel"><h3>历史综述</h3><div id="reportHistory"><p class="muted">暂无历史报告。</p></div></div>
+      <div id="reportOutput" class="report-output"><p class="muted">请先选择论文并配置 API。</p></div>
+    </section>
+
+    <section class="card" id="upload-section">
+      <div class="section-head">
+        <div>
+          <h2>上传论文 / 链接抓取 / 图表入库</h2>
+          <p>支持 PDF、TXT、DOCX、arXiv 链接、Semantic Scholar 链接。上传/抓取后会自动生成主题标签、相关度、精读推荐；图表优先从开放 PDF 或你上传的 PDF 中提取。</p><div class="actions"><button type="button" onclick="extractAllVisuals()">一键提取已有 PDF 图表</button></div>
+        </div>
+      </div>
+      <form id="uploadForm" class="admin-form wide-form">
+        <input name="title" placeholder="论文标题，可不填" />
+        <input name="url" placeholder="URL / arXiv / Semantic Scholar 链接，可不填" />
+        <input type="file" name="file" accept=".pdf,.txt,.docx,.doc" />
+        <label class="checkline"><input type="checkbox" name="extract_visuals" value="true" checked /> 自动提取图表并入库</label>
+        <label class="checkline"><input type="checkbox" name="add_to_db" value="true" /> 分析后立即加入数据库（否则进入暂存）</label>
+        <button type="submit">开始 AI 分析 / 暂存</button>
+      </form>
+
+      <div class="batch-panel">
+        <h3>一键批量导入链接</h3>
+        <p class="muted">直接粘贴很多个 arXiv / Semantic Scholar / PDF 链接。默认进入“暂存论文”，你确认后再加入数据库。</p>
+        <textarea id="batchLinksText" placeholder="一行一个链接，或直接粘贴一大段包含多个链接的文本"></textarea>
+        <div class="actions wrap-actions">
+          <label class="checkline"><input type="checkbox" id="batchExtractVisuals" checked /> 自动获取图表</label>
+          <label class="checkline"><input type="checkbox" id="batchAiVisuals" /> 对图表做 AI 元数据分析</label>
+          <label class="checkline"><input type="checkbox" id="batchAddToDb" /> 直接加入数据库（不建议首次勾选）</label>
+          <button type="button" onclick="batchAnalyzeLinks()">一键分析链接</button>
+        </div>
+        <div id="batchImportResult" class="upload-result"></div>
+      </div>
+
+      <div id="uploadResult" class="upload-result"></div>
+      <div class="mini-admin">
+        <h3>暂存论文</h3>
+        <div id="draftList"></div>
+      </div>
+    </section>
+
+    <section class="card" id="visuals-section">
+      <div class="section-head">
+        <div>
+          <h2>图表数据库</h2>
+          <p>这里可以查看、修改标签/类型/总结，也可以删除不合适的图表。生成综述时会优先使用这里的图表。</p>
+        </div>
+        <div class="actions">
+          <button type="button" onclick="renderVisualManager()">刷新图表库</button>
+          <button class="ghost" type="button" onclick="extractAllVisuals()">一键提取已有 PDF 图表</button>
+          <button class="ghost" type="button" id="visualsToggleBtn" data-collapse-target="visualsBody" data-open-text="收起图表库" data-closed-text="展开图表库" onclick="toggleCollapse('visualsBody', this)">收起图表库</button>
+        </div>
+      </div>
+      <div id="visualsBody" class="collapsible-body open"><div id="visualManager" class="visual-manager"></div></div>
+    </section>
+
+    <section class="card" id="settings-section">
+      <div class="section-head"><div><h2>API 接入设置</h2><p>兼容 OpenAI 格式接口：MiniMax、DeepSeek、OpenRouter、OpenAI、硅基流动等。Key 会保存在服务器 data/config.json，所有人访问这个网站时都会共用这套 API 设置。</p></div></div>
+      <div class="preset-row">
+        <button type="button" class="ghost" onclick="applyApiPreset('minimax_intl')">MiniMax 国际</button>
+        <button type="button" class="ghost" onclick="applyApiPreset('minimax_cn')">MiniMax 中国</button>
+        <button type="button" class="ghost" onclick="applyApiPreset('deepseek')">DeepSeek</button>
+        <button type="button" class="ghost" onclick="applyApiPreset('openrouter')">OpenRouter</button>
+      </div>
+      <form id="settingsForm" class="admin-form wide-form">
+        <input name="llm_base_url" placeholder="Base URL，如 https://api.minimax.io/v1 或 https://api.minimaxi.com/v1" />
+        <input name="llm_model" placeholder="模型名，如 MiniMax-M2.7" />
+        <input name="llm_api_key" placeholder="LLM API Key" type="password" />
+        <input name="semantic_scholar_api_key" placeholder="Semantic Scholar API Key，可选" type="password" />
+        <button type="submit">保存 API 设置</button>
+      </form>
+      <div id="settingsStatus" class="settings-status"></div>
+    </section>
+
+    <section class="card" id="admin-section">
+      <details>
+        <summary>手动录入，高级/备用</summary>
+        <div class="admin-grid">
+          <form id="paperForm" class="admin-form">
+            <h3>添加论文</h3>
+            <input name="id" placeholder="ID，如 P11" required />
+            <input name="title" placeholder="英文标题" required />
+            <input name="title_zh" placeholder="中文标题" />
+            <input name="year" type="number" placeholder="年份" />
+            <input name="category" placeholder="中文分类" />
+            <input name="category_en" placeholder="English category" />
+            <input name="source" placeholder="来源，如 arXiv:xxxx" />
+            <input name="url" placeholder="论文链接" />
+            <input name="pdf" placeholder="PDF路径，如 papers/xx.pdf" />
+            <input name="authors" placeholder="作者" />
+            <textarea name="summary" placeholder="中文摘要"></textarea>
+            <textarea name="summary_en" placeholder="English summary"></textarea>
+            <textarea name="problem" placeholder="中文研究问题"></textarea>
+            <textarea name="method" placeholder="中文方法"></textarea>
+            <textarea name="contribution" placeholder="中文贡献"></textarea>
+            <textarea name="limitation" placeholder="中文不足"></textarea>
+            <input name="tags" placeholder="标签，逗号分隔" />
+            <button type="submit">保存论文</button>
+          </form>
+
+          <form id="nodeForm" class="admin-form">
+            <h3>添加节点</h3>
+            <input name="id" placeholder="节点ID，如 M12" required />
+            <input name="name" placeholder="中文名称" required />
+            <input name="name_en" placeholder="English name" />
+            <input name="type" placeholder="类型，如 Method/Problem/Paper" />
+            <input name="type_en" placeholder="English type" />
+            <input name="category" placeholder="中文分类" />
+            <input name="category_en" placeholder="English category" />
+            <textarea name="description" placeholder="中文说明"></textarea>
+            <textarea name="description_en" placeholder="English description"></textarea>
+            <input name="importance" type="number" min="1" max="5" value="2" />
+            <input name="related_papers" placeholder="相关论文ID，逗号分隔" />
+            <button type="submit">保存节点</button>
+          </form>
+
+          <form id="edgeForm" class="admin-form">
+            <h3>添加关系</h3>
+            <input name="source" placeholder="source ID" required />
+            <input name="target" placeholder="target ID" required />
+            <input name="relation" placeholder="中文关系，如 addresses" required />
+            <input name="relation_en" placeholder="English relation" />
+            <textarea name="evidence" placeholder="中文证据"></textarea>
+            <textarea name="evidence_en" placeholder="English evidence"></textarea>
+            <input name="paper_id" placeholder="关联论文ID，可空" />
+            <button type="submit">保存关系</button>
+          </form>
+        </div>
+      </details>
+      <div id="adminMessage" class="admin-message"></div>
+    </section>
+  </main>
+
+  <div id="reportModal" class="modal report-modal" onclick="if(event.target.id==='reportModal') closeReportModal()">
+    <div class="modal-card report-modal-card">
+      <div class="report-modal-head">
+        <strong>修改 AI 研究发现综述</strong>
+        <div class="actions">
+          <button class="modal-close" type="button" onclick="closeReportModal()">×</button>
+        </div>
+      </div>
+      <div id="reportModalBody"></div>
+    </div>
+  </div>
+  <div id="paperModal" class="modal" onclick="if(event.target.id==='paperModal') closePaperModal()"><div class="modal-card"><button class="modal-close" onclick="closePaperModal()">×</button><div id="paperModalBody"></div></div></div>
+  <footer>LLM-MAS KG Platform v3.11.9 · Large Images · Fast/Offline HTML Export</footer>
+  <script src="/static/app.js?v=3.11.9"></script>
+</body>
+</html>

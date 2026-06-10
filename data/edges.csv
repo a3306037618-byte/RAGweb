@@ -1,0 +1,70 @@
+﻿source,target,relation,evidence,paper_id
+N0,C1,includes,,
+N0,C2,includes,,
+N0,C3,includes,,
+N0,C4,includes,,
+N0,C5,includes,,
+N0,C6,includes,,
+N0,C7,includes,,
+N0,C8,includes,,
+C1,P01,contains_paper,,
+C1,P02,contains_paper,,
+C2,P03,contains_paper,,
+C2,P04,contains_paper,,
+C2,P05,contains_paper,,
+C3,P06,contains_paper,,
+C5,P07,contains_paper,,
+C4,P08,contains_paper,,
+C5,P09,contains_paper,,
+C5,P10,contains_paper,,
+C2,M1,has_node,,
+C2,M2,has_node,,
+C2,M3,has_node,,
+C2,M4,has_node,,
+C3,M5,has_node,,
+C3,M6,has_node,,
+C3,M7,has_node,,
+C5,M8,has_node,,
+C5,M9,has_node,,
+C4,M10,has_node,,
+C5,M11,has_node,,
+C4,M12,has_node,,
+C5,M13,has_node,,
+C5,M14,has_node,,
+C4,PBL1,has_node,,
+C4,PBL2,has_node,,
+C3,PBL3,has_node,,
+C5,PBL4,has_node,,
+C5,PBL5,has_node,,
+C4,PBL6,has_node,,
+C2,PBL7,has_node,,
+C5,PBL8,has_node,,
+P01,C1,surveys,建立 LLM-MAS 进展与挑战的总体框架。,P01
+P02,C1,surveys,补充近期应用和新前沿。,P02
+P03,M1,summarizes,总结角色、合作类型、结构、策略与协调协议。,P03
+P03,M2,summarizes,将协调协议作为协作机制核心维度。,P03
+P04,M2,emphasizes,从通信中心框架讨论协议、策略和安全。,P04
+P04,PBL7,identifies,指出通信效率、安全、benchmark 和可扩展性挑战。,P04
+P05,M4,proposes_framework,用 Five Ws 组织通信研究。,P05
+P06,M5,formalizes,把记忆机制形式化为 write-manage-read 循环。,P06
+P06,M6,summarizes,总结检索增强存储作为重要记忆机制。,P06
+P06,M7,summarizes,总结反思式自我改进。,P06
+P06,PBL3,addresses,讨论 contradiction handling 和多 Agent teamwork 的工程现实。,P06
+P07,M8,proposes,用强化学习生成韧性拓扑。,P07
+P07,M9,proposes,根据通信拓扑优化 agent prompt。,P07
+P07,PBL4,addresses,针对 agent failure 等扰动提升系统韧性。,P07
+P08,M12,proposes,提出 CBS 评估协调收益是否覆盖成本。,P08
+P08,PBL6,identifies,指出金融 MAS 评估中的多类失败。,P08
+P09,M13,proposes_metric,衡量 Agent 对扰动信号的敏感度。,P09
+P09,M14,proposes_metric,衡量节点扰动对系统输出的影响。,P09
+P09,PBL5,addresses,研究 value perturbation 在多 Agent 系统中的传播。,P09
+P10,M11,proposes,分层摘要 Agent 行为以支持交互式诊断。,P10
+P10,PBL8,addresses,帮助开发者定位多智能体系统失败原因。,P10
+M2,PBL2,may_reduce,合理协议可降低协调开销。,
+M3,PBL1,influences,拓扑结构影响通信成本和 token 消耗。,
+M3,PBL4,influences,拓扑结构影响 agent failure 下的鲁棒性。,
+M5,PBL3,needs,记忆管理需要一致性维护和冲突处理。,
+M6,PBL1,may_reduce,精准检索可减少上下文冗余和 token 消耗。,
+M11,PBL8,supports,分层行为摘要支持失败定位。,
+PBL2,PBL1,causes,协调过程常常带来额外 token 成本。,
+PBL4,PBL5,related_to,错误、扰动和价值漂移都属于系统可靠性问题。,
